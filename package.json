@@ -1,0 +1,21 @@
+{
+    "name": "snake-game",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A small, dependency-free Snake game that runs in the browser.",
+    "type": "module",
+    "homepage": "https://santoshphuyala.github.io/Sanke-game/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/santoshphuyala/Sanke-game.git"
+    },
+    "scripts": {
+        "start": "node serve.mjs",
+        "test": "node --test",
+        "test:watch": "node --test --watch"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "license": "MIT"
+}
