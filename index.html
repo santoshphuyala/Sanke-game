@@ -1,61 +1,687 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
-    <meta name="description" content="A small, dependency-free Snake game you can play in the browser. Arrow keys or WASD, Space to pause, R to restart.">
-    <meta name="theme-color" content="#f8f9fa">
+    <title>NFRS Lease Calculator — Financial Lease Calculation under NFRS 16 &amp; NFRS 105</title>
+    <meta name="description" content="A detailed, dependency-free financial lease calculator built on the Nepal Financial Reporting Standards: NFRS 16 lessee measurement (right-of-use asset, lease liability), NFRS 105 lessor measurement (net investment, implicit rate), classification tests, amortisation schedules, maturity analysis and disclosure notes.">
+    <meta name="theme-color" content="#0b1220">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Snake Game">
-    <meta property="og:description" content="A small, dependency-free Snake game you can play in the browser.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f9e44'/%3E%3Ccircle cx='21' cy='11' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='22.4' cy='10.2' r='1.2' fill='%231b2126'/%3E%3C/svg%3E">
+    <meta property="og:title" content="NFRS Lease Calculator">
+    <meta property="og:description" content="Financial lease calculation under NFRS 16 &amp; NFRS 105 — right-of-use assets, lease liabilities, implicit rates, schedules and disclosure notes.">
+    <meta property="og:image" content="https://santoshphuyala.github.io/Financial-lease-calculator-nfrs/assets/hero.jpg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Cpath d='M6 22 L13 14 L18 18 L26 8' stroke='%23e8b64c' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='8' r='2.2' fill='%23e8b64c'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <main class="shell">
-        <header>
-            <h1>Snake Game</h1>
-            <div class="stats">
-                <div class="stat">
-                    <span class="stat-label">Score</span>
-                    <span id="score" class="stat-value">0</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-label">Level</span>
-                    <span id="level" class="stat-value">1</span>
-                </div>
-            </div>
-        </header>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="toolbar">
-            <button id="startBtn" type="button">Start Game</button>
-            <button id="pauseBtn" type="button" disabled>Pause</button>
-            <div class="speed">
-                <label for="speedSelect">Speed</label>
-                <select id="speedSelect">
-                    <option value="slow">Slow</option>
-                    <option value="medium" selected>Medium</option>
-                    <option value="fast">Fast</option>
+    <header class="topbar">
+        <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="var(--accent)"></rect>
+                <path d="M6 22 L13 14 L18 18 L26 8" stroke="#0b1220" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="26" cy="8" r="2.2" fill="#0b1220"></circle>
+            </svg>
+            <div class="brand-text">
+                <strong>NFRS Lease Calculator</strong>
+                <span>NFRS 16 · NFRS 105 · Financial leases</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <label class="currency-picker">
+                <span class="sr-only">Currency</span>
+                <select id="currencySelect" aria-label="Currency">
+                    <option value="NPR|Rs" selected>NPR (Rs)</option>
+                    <option value="USD|$">USD ($)</option>
+                    <option value="EUR|€">EUR (€)</option>
+                    <option value="GBP|£">GBP (£)</option>
+                    <option value="INR|₹">INR (₹)</option>
+                    <option value="AUD|A$">AUD (A$)</option>
                 </select>
-            </div>
+            </label>
+            <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle colour theme" title="Toggle colour theme">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="printBtn" aria-label="Print / save as PDF" title="Print / save as PDF">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
         </div>
+    </header>
 
-        <div class="board">
-            <canvas id="gameCanvas" width="400" height="400" role="img"
-                    aria-label="Snake board. Use the arrow keys or W A S D to steer, Space to pause, R to restart."></canvas>
-            <div id="overlay" class="overlay" hidden>
-                <strong id="overlayTitle" class="overlay-title"></strong>
-                <span id="overlayText" class="overlay-text"></span>
+    <nav class="tabs" role="tablist" aria-label="Workspaces">
+        <button role="tab" id="tab-lessee" aria-controls="panel-lessee" aria-selected="true" class="tab is-active" data-tab="lessee">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Lessee · NFRS 16
+        </button>
+        <button role="tab" id="tab-lessor" aria-controls="panel-lessor" aria-selected="false" class="tab" data-tab="lessor">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Lessor · NFRS 105
+        </button>
+        <button role="tab" id="tab-classification" aria-controls="panel-classification" aria-selected="false" class="tab" data-tab="classification">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Classification
+        </button>
+        <button role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" class="tab" data-tab="notes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Notes &amp; journals
+        </button>
+        <button role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" class="tab" data-tab="guide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Guide &amp; reference
+        </button>
+    </nav>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <p class="hero-eyebrow">Nepal Financial Reporting Standards</p>
+                <h1 id="hero-title">Financial lease calculation,<br>down to the last rupee.</h1>
+                <p class="hero-sub">
+                    A complete, transparent measurement engine for finance leases — right-of-use assets,
+                    lease liabilities, implicit rates, net investment schedules, classification tests and
+                    audit-ready disclosure notes. Everything computed live in your browser.
+                </p>
+                <ul class="hero-chips" aria-label="Capabilities">
+                    <li>NFRS 16 · NFRS 105</li>
+                    <li>Effective-interest schedules</li>
+                    <li>Finance vs operating tests</li>
+                    <li>Maturity analysis</li>
+                    <li>Journal entries</li>
+                    <li>CSV export</li>
+                </ul>
             </div>
-        </div>
+        </section>
 
-        <!-- Announced to screen readers whenever it changes. -->
-        <p class="sr-only" role="status" aria-live="polite">Score <span id="liveScore">0</span>, level <span id="liveLevel">1</span></p>
+        <!-- ============================ LESSEE ============================ -->
+        <section id="panel-lessee" class="panel is-active" role="tabpanel" aria-labelledby="tab-lessee">
+            <div class="workspace">
+                <form class="inputs" id="lessee-form" autocomplete="off">
+                    <div class="input-card">
+                        <h2 class="input-card-title">Lease identity</h2>
+                        <div class="field">
+                            <label for="lessee-name">Lease name</label>
+                            <input id="lessee-name" type="text" value="Machinery lease — demonstration" maxlength="80">
+                        </div>
+                        <div class="field">
+                            <label for="lessee-asset">Asset class</label>
+                            <input id="lessee-asset" type="text" value="Plant &amp; machinery (construction excavator)" maxlength="80">
+                        </div>
+                        <div class="field">
+                            <label for="lessee-start">Commencement date</label>
+                            <input id="lessee-start" type="date" value="2026-01-01">
+                            <span class="hint">The date the asset is made available for use.</span>
+                        </div>
+                    </div>
 
-        <p class="hint">Arrow keys or W A S D to move · Space to pause · R to restart</p>
+                    <div class="input-card">
+                        <h2 class="input-card-title">Term &amp; payments</h2>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="lessee-term">Lease term (months)</label>
+                                <input id="lessee-term" type="number" min="1" max="1200" step="1" value="60">
+                            </div>
+                            <div class="field">
+                                <label for="lessee-life">Useful life (months)</label>
+                                <input id="lessee-life" type="number" min="0" max="2400" step="1" value="84">
+                                <span class="hint">Economic life of the asset.</span>
+                            </div>
+                            <div class="field">
+                                <label for="lessee-freq">Payment frequency</label>
+                                <select id="lessee-freq">
+                                    <option value="monthly" selected>Monthly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                    <option value="semiAnnual">Semi-annual</option>
+                                    <option value="annual">Annual</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="lessee-timing">Payment timing</label>
+                                <select id="lessee-timing">
+                                    <option value="advance" selected>In advance (annuity due)</option>
+                                    <option value="arrears">In arrears</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="lessee-payment">Lease payment</label>
+                                <input id="lessee-payment" type="number" min="0" step="0.01" value="105357.25">
+                                <span class="hint">Level rental per period (fixed / in-substance fixed).</span>
+                            </div>
+                            <div class="field">
+                                <label for="lessee-first">First payment (optional)</label>
+                                <input id="lessee-first" type="number" min="0" step="0.01" placeholder="Same as rental">
+                            </div>
+                            <div class="field">
+                                <label for="lessee-balloon">Balloon / final payment</label>
+                                <input id="lessee-balloon" type="number" min="0" step="0.01" value="0">
+                            </div>
+                            <div class="field">
+                                <label for="lessee-residual">Residual guarantee expected to be owed</label>
+                                <input id="lessee-residual" type="number" min="0" step="0.01" value="0">
+                                <span class="hint">Amount the lessee expects to pay under a residual value guarantee (NFRS 16.24(b)).</span>
+                            </div>
+                            <div class="field">
+                                <label for="lessee-purchase-price">Purchase option price</label>
+                                <input id="lessee-purchase-price" type="number" min="0" step="0.01" value="0" disabled>
+                            </div>
+                            <div class="field field-check">
+                                <label class="check">
+                                    <input id="lessee-purchase-certain" type="checkbox">
+                                    <span>Reasonably certain to exercise the purchase option</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <h2 class="input-card-title">Discount rate</h2>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="lessee-rate">Incremental borrowing rate (%)</label>
+                                <input id="lessee-rate" type="number" min="-90" max="500" step="0.001" value="10">
+                                <span class="hint">Rate that discounts the lease payments to the present value of the right-of-use asset.</span>
+                            </div>
+                            <div class="field">
+                                <label for="lessee-basis">Rate basis</label>
+                                <select id="lessee-basis">
+                                    <option value="nominal" selected>Nominal, compounded per period</option>
+                                    <option value="effective">Effective annual rate</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <h2 class="input-card-title">Asset &amp; adjustments</h2>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="lessee-fv">Fair value of the asset</label>
+                                <input id="lessee-fv" type="number" min="0" step="0.01" value="5000000">
+                            </div>
+                            <div class="field">
+                                <label for="lessee-idc">Initial direct costs</label>
+                                <input id="lessee-idc" type="number" min="0" step="0.01" value="50000">
+                            </div>
+                            <div class="field">
+                                <label for="lessee-incentive">Lease incentives</label>
+                                <input id="lessee-incentive" type="number" min="0" step="0.01" value="0">
+                            </div>
+                            <div class="field">
+                                <label for="lessee-restoration">Restoration / decommissioning</label>
+                                <input id="lessee-restoration" type="number" min="0" step="0.01" value="0">
+                                <span class="hint">Present value of a restoration obligation added to the ROU asset (IAS 37 provision).</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <h2 class="input-card-title">Classification indicators</h2>
+                        <div class="field field-check">
+                            <label class="check">
+                                <input id="lessee-transfer" type="checkbox">
+                                <span>Ownership transfers to the lessee at the end of the term</span>
+                            </label>
+                        </div>
+                        <div class="field field-check">
+                            <label class="check">
+                                <input id="lessee-specialized" type="checkbox">
+                                <span>Asset is highly specialised (only the lessee can use it without major modification)</span>
+                            </label>
+                        </div>
+                        <p class="hint block-hint">
+                            A lease is a finance lease if <em>any</em> indicator is met. Purchase-option certainty is
+                            set in the payments card above. See the Classification tab for the full test sheet.
+                        </p>
+                    </div>
+
+                    <div class="input-actions">
+                        <button type="button" class="btn btn-primary" data-example="lessee">Load worked example</button>
+                        <button type="button" class="btn btn-ghost" data-reset="lessee">Reset to defaults</button>
+                    </div>
+                </form>
+
+                <div class="results">
+                    <div class="error-banner" id="lessee-error" hidden role="alert"></div>
+
+                    <div class="kpi-grid" id="lessee-kpis"></div>
+
+                    <div class="card chart-card">
+                        <div class="card-head">
+                            <h3>Lease liability &amp; right-of-use asset</h3>
+                            <p>Carrying amounts at the end of each period</p>
+                        </div>
+                        <div class="chart" id="lessee-chart-liability"></div>
+                        <div class="chart-legend" id="lessee-chart-liability-legend"></div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <div class="card-head">
+                            <h3>Expense profile</h3>
+                            <p id="lessee-chart-expense-sub">Interest and depreciation recognised each year</p>
+                        </div>
+                        <div class="chart" id="lessee-chart-expense"></div>
+                        <div class="chart-legend" id="lessee-chart-expense-legend"></div>
+                    </div>
+
+                    <div class="card schedule-card">
+                        <div class="card-head card-head-row">
+                            <div>
+                                <h3>Amortisation schedule</h3>
+                                <p>Lease liability and right-of-use asset, period by period</p>
+                            </div>
+                            <div class="schedule-controls">
+                                <div class="segmented" role="group" aria-label="Schedule granularity" id="lessee-view">
+                                    <button type="button" class="seg is-active" data-view="period">Per period</button>
+                                    <button type="button" class="seg" data-view="quarterly">Quarterly</button>
+                                    <button type="button" class="seg" data-view="annual">Annual</button>
+                                </div>
+                                <button type="button" class="btn btn-ghost btn-small" data-csv="lessee">Download CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap" id="lessee-table"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================ LESSOR ============================ -->
+        <section id="panel-lessor" class="panel" role="tabpanel" aria-labelledby="tab-lessor" hidden>
+            <div class="workspace">
+                <form class="inputs" id="lessor-form" autocomplete="off">
+                    <div class="input-card">
+                        <h2 class="input-card-title">Lease identity</h2>
+                        <div class="field">
+                            <label for="lessor-name">Lease name</label>
+                            <input id="lessor-name" type="text" value="Machinery lease — demonstration" maxlength="80">
+                        </div>
+                        <div class="field">
+                            <label for="lessor-asset">Asset class</label>
+                            <input id="lessor-asset" type="text" value="Plant &amp; machinery (construction excavator)" maxlength="80">
+                        </div>
+                        <div class="field">
+                            <label for="lessor-start">Commencement date</label>
+                            <input id="lessor-start" type="date" value="2026-01-01">
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <h2 class="input-card-title">Term &amp; payments</h2>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="lessor-term">Lease term (months)</label>
+                                <input id="lessor-term" type="number" min="1" max="1200" step="1" value="60">
+                            </div>
+                            <div class="field">
+                                <label for="lessor-life">Useful life (months)</label>
+                                <input id="lessor-life" type="number" min="1" max="2400" step="1" value="84">
+                            </div>
+                            <div class="field">
+                                <label for="lessor-freq">Payment frequency</label>
+                                <select id="lessor-freq">
+                                    <option value="monthly" selected>Monthly</option>
+                                    <option value="quarterly">Quarterly</option>
+                                    <option value="semiAnnual">Semi-annual</option>
+                                    <option value="annual">Annual</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="lessor-timing">Payment timing</label>
+                                <select id="lessor-timing">
+                                    <option value="advance" selected>In advance (annuity due)</option>
+                                    <option value="arrears">In arrears</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="lessor-payment">Lease payment</label>
+                                <input id="lessor-payment" type="number" min="0" step="0.01" value="105357.25">
+                            </div>
+                            <div class="field">
+                                <label for="lessor-first">First payment (optional)</label>
+                                <input id="lessor-first" type="number" min="0" step="0.01" placeholder="Same as rental">
+                            </div>
+                            <div class="field">
+                                <label for="lessor-balloon">Balloon / final payment</label>
+                                <input id="lessor-balloon" type="number" min="0" step="0.01" value="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <h2 class="input-card-title">Asset &amp; residual value</h2>
+                        <div class="field-grid">
+                            <div class="field">
+                                <label for="lessor-fv">Fair value of the asset</label>
+                                <input id="lessor-fv" type="number" min="0" step="0.01" value="5000000">
+                            </div>
+                            <div class="field">
+                                <label for="lessor-cost">Cost / carrying amount</label>
+                                <input id="lessor-cost" type="number" min="0" step="0.01" value="4400000">
+                            </div>
+                            <div class="field">
+                                <label for="lessor-residual">Residual value (total)</label>
+                                <input id="lessor-residual" type="number" min="0" step="0.01" value="200000">
+                                <span class="hint">Estimated value of the asset at the end of the lease term.</span>
+                            </div>
+                            <div class="field">
+                                <label for="lessor-guaranteed">of which guaranteed</label>
+                                <input id="lessor-guaranteed" type="number" min="0" step="0.01" value="0">
+                                <span class="hint">Guaranteed by the lessee or a party related to the lessee.</span>
+                            </div>
+                            <div class="field field-check">
+                                <label class="check">
+                                    <input id="lessor-dealer" type="checkbox" checked>
+                                    <span>Manufacturer / dealer lessor (recognises selling profit)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-card">
+                        <h2 class="input-card-title">Classification indicators</h2>
+                        <div class="field field-check">
+                            <label class="check">
+                                <input id="lessor-transfer" type="checkbox">
+                                <span>Ownership transfers to the lessee at the end of the term</span>
+                            </label>
+                        </div>
+                        <div class="field field-check">
+                            <label class="check">
+                                <input id="lessor-purchase-certain" type="checkbox">
+                                <span>Purchase option the lessee is reasonably certain to exercise</span>
+                            </label>
+                        </div>
+                        <div class="field field-check">
+                            <label class="check">
+                                <input id="lessor-specialized" type="checkbox">
+                                <span>Asset is highly specialised</span>
+                            </label>
+                        </div>
+                        <p class="hint block-hint">
+                            The lessor's implicit rate is <em>solved</em> from the lease payments and residual value —
+                            it is the rate that discounts the gross investment to the fair value of the asset.
+                        </p>
+                    </div>
+
+                    <div class="input-actions">
+                        <button type="button" class="btn btn-primary" data-example="lessor">Load worked example</button>
+                        <button type="button" class="btn btn-ghost" data-reset="lessor">Reset to defaults</button>
+                    </div>
+                </form>
+
+                <div class="results">
+                    <div class="error-banner" id="lessor-error" hidden role="alert"></div>
+
+                    <div class="kpi-grid" id="lessor-kpis"></div>
+
+                    <div class="card chart-card">
+                        <div class="card-head">
+                            <h3>Net investment in the lease</h3>
+                            <p>Carrying amount of the lessor's net investment, period by period</p>
+                        </div>
+                        <div class="chart" id="lessor-chart-liability"></div>
+                        <div class="chart-legend" id="lessor-chart-liability-legend"></div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <div class="card-head">
+                            <h3>Finance income profile</h3>
+                            <p id="lessor-chart-expense-sub">Interest income recognised each year</p>
+                        </div>
+                        <div class="chart" id="lessor-chart-expense"></div>
+                        <div class="chart-legend" id="lessor-chart-expense-legend"></div>
+                    </div>
+
+                    <div class="card schedule-card">
+                        <div class="card-head card-head-row">
+                            <div>
+                                <h3>Net investment schedule</h3>
+                                <p>Ungrossed finance income over the lease term</p>
+                            </div>
+                            <div class="schedule-controls">
+                                <div class="segmented" role="group" aria-label="Schedule granularity" id="lessor-view">
+                                    <button type="button" class="seg is-active" data-view="period">Per period</button>
+                                    <button type="button" class="seg" data-view="quarterly">Quarterly</button>
+                                    <button type="button" class="seg" data-view="annual">Annual</button>
+                                </div>
+                                <button type="button" class="btn btn-ghost btn-small" data-csv="lessor">Download CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap" id="lessor-table"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= CLASSIFICATION ======================== -->
+        <section id="panel-classification" class="panel" role="tabpanel" aria-labelledby="tab-classification" hidden>
+            <div class="narrow">
+                <div class="verdict-card card" id="verdict-card">
+                    <div class="verdict-text">
+                        <p class="verdict-eyebrow">NFRS 16.63 / NFRS 105 classification test</p>
+                        <h2 id="verdict-title">Finance lease</h2>
+                        <p id="verdict-reason"></p>
+                    </div>
+                    <div class="verdict-badge" id="verdict-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                </div>
+
+                <div class="ratio-grid">
+                    <div class="card ratio-card">
+                        <h3>Lease term ÷ economic life</h3>
+                        <p class="ratio-value" id="ratio-life">—</p>
+                        <div class="meter"><div class="meter-fill" id="meter-life"></div><div class="meter-mark" style="left:75%"></div></div>
+                        <p class="hint">Major-part threshold: 75%</p>
+                    </div>
+                    <div class="card ratio-card">
+                        <h3>PV of lease payments ÷ fair value</h3>
+                        <p class="ratio-value" id="ratio-value">—</p>
+                        <div class="meter"><div class="meter-fill" id="meter-value"></div><div class="meter-mark" style="left:95%"></div></div>
+                        <p class="hint">Substantially-all threshold: 95%</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Qualitative &amp; quantitative tests</h3>
+                        <p>A finance lease if <em>any one</em> criterion is met — otherwise an operating lease.</p>
+                    </div>
+                    <div class="tests-list" id="tests-list"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Why it matters</h3>
+                    </div>
+                    <div class="prose" id="classification-impact"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== NOTES ============================= -->
+        <section id="panel-notes" class="panel" role="tabpanel" aria-labelledby="tab-notes" hidden>
+            <div class="narrow">
+                <div class="card">
+                    <div class="card-head card-head-row">
+                        <div>
+                            <h3>Journal entries — lessee</h3>
+                            <p id="journal-lessee-sub">At commencement and for the first period</p>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-small" data-copy="journal-lessee">Copy</button>
+                    </div>
+                    <div id="journal-lessee"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head card-head-row">
+                        <div>
+                            <h3>Journal entries — lessor</h3>
+                            <p id="journal-lessor-sub">At commencement and for the first period</p>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-small" data-copy="journal-lessor">Copy</button>
+                    </div>
+                    <div id="journal-lessor"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head card-head-row">
+                        <div>
+                            <h3>Disclosure notes — lessee (NFRS 16.51–60, 94–99)</h3>
+                            <p>Numbers update with the lessee workspace inputs</p>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-small" data-copy="disclosure-lessee">Copy</button>
+                    </div>
+                    <div class="prose" id="disclosure-lessee"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head card-head-row">
+                        <div>
+                            <h3>Disclosure notes — lessor (NFRS 105 / NFRS 16.89–94)</h3>
+                            <p>Numbers update with the lessor workspace inputs</p>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-small" data-copy="disclosure-lessor">Copy</button>
+                    </div>
+                    <div class="prose" id="disclosure-lessor"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================== GUIDE ============================= -->
+        <section id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide" hidden>
+            <div class="narrow">
+                <div class="card">
+                    <div class="card-head">
+                        <h3>How the calculation works</h3>
+                        <p>The five steps behind every number in this tool</p>
+                    </div>
+                    <ol class="steps">
+                        <li>
+                            <strong>Identify lease payments.</strong>
+                            Fixed and in-substance fixed payments, amounts expected to be owed under residual value
+                            guarantees, purchase-option prices the lessee is reasonably certain to pay, and
+                            index/rate-linked variable payments measured at the index on the commencement date
+                            (NFRS 16.24, 26–27).
+                        </li>
+                        <li>
+                            <strong>Discount them.</strong>
+                            The lease liability is the present value of those payments, discounted at the interest
+                            rate implicit in the lease or, if that cannot be determined, the lessee's incremental
+                            borrowing rate (NFRS 16.26). Payments in advance carry no interest for their first period.
+                        </li>
+                        <li>
+                            <strong>Build the right-of-use asset.</strong>
+                            ROU asset = lease liability + prepaid lease payments + initial direct costs +
+                            restoration obligations − lease incentives (NFRS 16.23, 24(d)).
+                        </li>
+                        <li>
+                            <strong>Classify (lessors, and lessees before NFRS 16).</strong>
+                            Finance if ownership transfers, a purchase option is reasonably certain, the term is a
+                            major part (75%) of the economic life, the present value is substantially all (95%) of
+                            fair value, or the asset is specialised. Otherwise operating.
+                        </li>
+                        <li>
+                            <strong>Amortise on effective-interest lines.</strong>
+                            Each period: interest = opening balance × periodic rate; payment reduces the balance;
+                            the final payment absorbs rounding so the schedule closes exactly at zero. Depreciation
+                            runs straight-line over the shorter of term and useful life (over useful life if ownership
+                            transfers or a purchase is reasonably certain).
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h3>Core formulas</h3></div>
+                    <div class="formula-grid">
+                        <div class="formula">
+                            <p class="formula-name">Periodic discount rate</p>
+                            <p class="formula-math">r = i<sub>nom</sub> ÷ m &nbsp;·&nbsp; r = (1 + i<sub>eff</sub>)<sup>1/m</sup> − 1</p>
+                            <p class="hint">m = payments per year</p>
+                        </div>
+                        <div class="formula">
+                            <p class="formula-name">PV of an annuity</p>
+                            <p class="formula-math">PV = P × (1 − (1 + r)<sup>−n</sup>) ÷ r &nbsp;×&nbsp; (1 + r)<sup>[due]</sup></p>
+                            <p class="hint">×(1+r) applies to payments in advance</p>
+                        </div>
+                        <div class="formula">
+                            <p class="formula-name">Lease liability</p>
+                            <p class="formula-math">L<sub>0</sub> = Σ P<sub>t</sub> ÷ (1 + r)<sup>t</sup></p>
+                            <p class="hint">includes residual-amounts-owed and purchase prices</p>
+                        </div>
+                        <div class="formula">
+                            <p class="formula-name">Right-of-use asset</p>
+                            <p class="formula-math">ROU<sub>0</sub> = L<sub>0</sub> + prepaid + IDC + restoration − incentives</p>
+                        </div>
+                        <div class="formula">
+                            <p class="formula-name">Period amortisation</p>
+                            <p class="formula-math">Closing = Opening + Opening × r − Payment</p>
+                            <p class="hint">or Opening − Payment + (Opening − Payment) × r when in advance</p>
+                        </div>
+                        <div class="formula">
+                            <p class="formula-name">Lessor's net investment</p>
+                            <p class="formula-math">NIV = PV(lease payments) + PV(unguaranteed residual)</p>
+                            <p class="hint">gross investment = undiscounted amounts; unearned income = gross − NIV</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h3>NFRS map</h3></div>
+                    <div class="table-wrap">
+                        <table class="guide-table">
+                            <thead>
+                                <tr><th>Standard</th><th>Covers</th><th>Where in this tool</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>NFRS 16</strong> <em>Leases</em> (≈ IFRS 16)</td><td>Lessee recognition, measurement, ROU asset, depreciation, disclosures</td><td>Lessee workspace, Classification, Notes</td></tr>
+                                <tr><td><strong>NFRS 105</strong> <em>Leases</em> (≈ IAS 17)</td><td>Lessor finance-lease net investment method, selling profit, operating leases</td><td>Lessor workspace, Notes</td></tr>
+                                <tr><td><strong>NFRS 13</strong> <em>Fair Value Measurement</em></td><td>Fair value inputs used in the classification tests</td><td>Fair value fields</td></tr>
+                                <tr><td><strong>IAS 37</strong> <em>Provisions</em></td><td>Restoration / decommissioning obligations included in the ROU asset</td><td>Restoration input</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h3>Glossary</h3></div>
+                    <dl class="glossary">
+                        <dt>Lease liability</dt><dd>The present value of the lease payments not yet paid at the reporting date.</dd>
+                        <dt>Right-of-use (ROU) asset</dt><dd>The lessee's asset representing its right to use the underlying asset over the lease term.</dd>
+                        <dt>Interest rate implicit in the lease</dt><dd>The discount rate that makes the present value of lease payments and unguaranteed residual equal the fair value of the asset.</dd>
+                        <dt>Incremental borrowing rate (IBR)</dt><dd>The rate the lessee would pay to borrow over a similar term, with similar security, funds needed to buy an asset of similar value.</dd>
+                        <dt>Net investment in a lease</dt><dd>The lessor's gross investment in the lease discounted at the implicit rate — finance receivable plus unguaranteed residual.</dd>
+                        <dt>Unguaranteed finance income</dt><dd>Gross investment minus net investment: total income yet to be recognised by the lessor.</dd>
+                        <dt>Substantially all / major part</dt><dd>Not defined numerically by the standards; commonly applied as 95% of fair value and 75% of economic life — the defaults used here.</dd>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h3>Scope &amp; disclaimer</h3></div>
+                    <div class="prose">
+                        <p>
+                            This calculator implements the measurement models most commonly applied under NFRS 16 and
+                            NFRS 105. It deliberately does <strong>not</strong> cover lease modifications, reassessment
+                            of the lease term, variable lease payments that depend on usage or sales, sale-and-leaseback
+                            transactions, subleases, or income taxes. Thresholds (75% / 95%) are industry convention,
+                            not bright lines written in the standards.
+                        </p>
+                        <p>
+                            Output is for illustration and study. It is <strong>not</strong> professional accounting,
+                            auditing, tax or legal advice. Have your lease reviewed by a qualified professional before
+                            relying on it for financial reporting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <script type="module" src="main.js"></script>
+    <footer class="footer">
+        <p><strong>NFRS Lease Calculator</strong> — financial lease calculation under the Nepal Financial Reporting Standards.</p>
+        <p>Dependency-free · runs entirely in your browser · MIT licensed. Built as open source: contributions welcome.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
 </body>
 </html>

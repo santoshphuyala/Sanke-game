@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    name: Unit tests (Node ${{ matrix.node }})
+    name: Lease-engine tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
