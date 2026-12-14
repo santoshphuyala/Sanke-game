@@ -4,6 +4,7 @@
  * The page uses ES modules, so it cannot be opened straight from the
  * filesystem: browsers block module loads over file:// with a CORS error.
  * `npm start` runs this instead, which keeps the project dependency-free.
+ * (NFRS Lease Calculator)
  */
 
 import { createServer } from 'node:http';
@@ -57,5 +58,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-    console.log(`Snake game running at http://localhost:${PORT}`);
+    console.log(`NFRS Lease Calculator running at http://localhost:${PORT}`);
 });

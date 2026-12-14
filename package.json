@@ -1,21 +1,33 @@
 {
-    "name": "snake-game",
-    "version": "1.0.0",
-    "private": true,
-    "description": "A small, dependency-free Snake game that runs in the browser.",
-    "type": "module",
-    "homepage": "https://santoshphuyala.github.io/Sanke-game/",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/santoshphuyala/Sanke-game.git"
-    },
-    "scripts": {
-        "start": "node serve.mjs",
-        "test": "node --test",
-        "test:watch": "node --test --watch"
-    },
-    "engines": {
-        "node": ">=20"
-    },
-    "license": "MIT"
+  "name": "nfrs-lease-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A detailed, dependency-free financial lease calculator built on NFRS 16 (lessee) and NFRS 105 (lessor): right-of-use assets, lease liabilities, implicit rates, classification tests, schedules and disclosure notes.",
+  "type": "module",
+  "keywords": [
+    "nfrs",
+    "nfrs-16",
+    "nfrs-105",
+    "ifrs-16",
+    "lease",
+    "finance-lease",
+    "right-of-use",
+    "lease-liability",
+    "amortisation-schedule",
+    "accounting"
+  ],
+  "homepage": "https://santoshphuyala.github.io/Sanke-game/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santoshphuyala/Sanke-game.git"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
 }
