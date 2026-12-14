@@ -16,10 +16,10 @@
     "amortisation-schedule",
     "accounting"
   ],
-  "homepage": "https://santoshphuyala.github.io/Sanke-game/",
+  "homepage": "https://santoshphuyala.github.io/Financial-lease-calculator-nfrs/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/santoshphuyala/Sanke-game.git"
+    "url": "git+https://github.com/santoshphuyala/Financial-lease-calculator-nfrs.git"
   },
   "scripts": {
     "start": "node serve.mjs",

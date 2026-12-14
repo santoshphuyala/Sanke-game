@@ -53,7 +53,7 @@ engine. No frameworks, no build step, no external requests.
 
 ## Try it
 
-**Live:** <https://santoshphuyala.github.io/Sanke-game/>
+**Live:** <https://santoshphuyala.github.io/Financial-lease-calculator-nfrs/>
 
 **Worked example built in:** hit **Load worked example** — machinery with a fair
 value of Rs 5,000,000 leased for 5 years, 60 monthly rentals in advance at a 10%
